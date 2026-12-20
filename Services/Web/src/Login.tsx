@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { LOGIN_CONFIG, type FeatureItem } from './config/loginconfig';
 import { authService } from './authService';
 import './Login.scss';
+import { useNavigate } from 'react-router-dom';
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -10,6 +11,8 @@ export default function Login() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const navigate = useNavigate();
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
@@ -17,10 +20,17 @@ export default function Login() {
 
     try {
       await authService.login({ email, password });
+      navigate(LOGIN_CONFIG.routes.home, { replace: true });
       // Redirect or update auth state here
     } catch (err: unknown) {
       if (err instanceof Error) {
+        /// If accounnt doest exist, automatically redirect to register page
+        if(err.message.includes('not found')) {
+          setError('No account found with this email. Please sign up first.');
+        }
+        else {
         setError(err.message);
+        }
       } else {
         setError('An unexpected error occurred');
       }
@@ -29,8 +39,21 @@ export default function Login() {
     }
   };
 
-  const handleGoogleSignIn = () => {
-    authService.loginWithGoogle();
+  const handleGoogleSignIn = async() => {
+    setError(null);
+    setIsLoading(true);
+
+    try{
+    const result = await authService.loginWithGoogle();
+    if (result) {
+      navigate(LOGIN_CONFIG.routes.home, {replace: true});
+    }
+  } catch (err: unknown) {
+    setError(err instanceof Error ? err.message : 'Google sign-in failed');
+  }
+  finally{
+    setIsLoading(false);
+  }
   };
 
   return (
@@ -114,6 +137,17 @@ export default function Login() {
               <span>{LOGIN_CONFIG.actions.googleSignInText}</span>
             </button>
           </form>
+
+             {/* ================= REGISTER / SIGN UP PROMPT ================= */}
+
+             <p className = "register-prompt">
+              {LOGIN_CONFIG.actions.noAccountText}{''}
+              <a href={LOGIN_CONFIG.actions.registerUrl}
+              className='register-link'>
+                {LOGIN_CONFIG.actions.registerText}
+              </a>
+            
+             </p>
 
           <p className="login-copyright">{LOGIN_CONFIG.footer.copyright}</p>
         </div>
