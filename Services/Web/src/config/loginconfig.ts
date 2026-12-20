@@ -6,6 +6,10 @@ export interface FeatureItem {
 }
 
 export const LOGIN_CONFIG = {
+  routes: {
+    login: '/login' , 
+    home: '/home',
+  }, 
   brand: {
     name: 'OpenLens',
     logoColor: '#2563eb',
@@ -35,6 +39,12 @@ export const LOGIN_CONFIG = {
     submittingText: 'Signing in...',
     dividerText: 'OR',
     googleSignInText: 'Sign in with Google',
+
+    //New Register entries:
+    noAccountText: "Don't have an account?",
+      registerText: 'Sign Up',
+      registerUrl: '#register',
+      
   },
   hero: {
     titlePrefix: 'Turn your data into',
