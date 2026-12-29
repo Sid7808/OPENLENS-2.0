@@ -1,0 +1,47 @@
+$bp-tablet: 960px;
+
+:root {
+  /* Palette (aligned with Login.scss) */
+  --ol-primary: #2563eb;
+  --ol-primary-hover: #1d4ed8;
+  --ol-accent-start: #60a5fa;
+  --ol-accent-end: #a855f7;
+
+  /* Dark sidebar */
+  --ol-sidebar-bg: #070b14;
+  --ol-sidebar-surface: #0b1120;
+  --ol-sidebar-hover: rgba(255, 255, 255, 0.06);
+  --ol-sidebar-active-bg: rgba(37, 99, 235, 0.16);
+  --ol-sidebar-border: rgba(255, 255, 255, 0.08);
+  --ol-sidebar-text: #94a3b8;
+  --ol-sidebar-text-active: #f8fafc;
+  --ol-sidebar-muted: #64748b;
+
+  /* Light navbar & workspace */
+  --ol-surface: #ffffff;
+  --ol-canvas: #f8fafc;
+  --ol-border: #e5e7eb;
+  --ol-text-primary: #111827;
+  --ol-text-body: #374151;
+  --ol-text-muted: #6b7280;
+  --ol-danger: #dc2626;
+  --ol-danger-bg: rgba(239, 68, 68, 0.08);
+
+  /* Layout dimensions */
+  --ol-sidebar-width: 248px;
+  --ol-sidebar-collapsed-width: 72px;
+  --ol-navbar-height: 64px;
+
+  /* Radii, typography & motion */
+  --ol-radius-sm: 6px;
+  --ol-radius-md: 8px;
+  --ol-radius-lg: 12px;
+  --ol-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --ol-transition: 0.2s ease;
+
+  /* Layers */
+  --ol-z-navbar: 20;
+  --ol-z-sidebar: 30;
+  --ol-z-overlay: 25;
+  --ol-z-dropdown: 40;
+}

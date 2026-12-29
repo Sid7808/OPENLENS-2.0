@@ -1,30 +1,13 @@
-import { useNavigate }  from "react-router-dom";
 import { authService } from './authService';
-import { LOGIN_CONFIG } from "./config/loginconfig";
+import { NAVBAR_CONFIG } from './config/navbarConfig';
 
-export default function Home(){
-    const navigate = useNavigate();
-    const user = authService.getCurrentUser();
+export default function Home() {
+  const user = authService.getCurrentUser();
 
-    const handleLogout = () => {
-        authService.logout();
-        navigate(LOGIN_CONFIG.routes.login, { replace:true });
-    };
-
-
-return(
-    <main style={{ padding: '2rem', maxWidth: '640px', margin: '0 auto' }}>
-      <h1>Welcome to OpenLens</h1>
-      <p style={{ marginTop: '0.5rem' }}>
-        Signed in as <strong>{user?.name ?? 'User'}</strong> ({user?.email ?? 'unknown'})
-      </p>
-      <button
-        type="button"
-        onClick={handleLogout}
-        style={{ marginTop: '1.5rem', padding: '0.6rem 1.2rem', cursor: 'pointer' }}
-      >
-        Sign out
-      </button>
-    </main>
+  return (
+    <section>
+      <h1>{user?.name ?? NAVBAR_CONFIG.user.fallbackName}</h1>
+      <p>{user?.email ?? NAVBAR_CONFIG.user.fallbackEmail}</p>
+    </section>
   );
 }
