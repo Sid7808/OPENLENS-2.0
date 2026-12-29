@@ -1,49 +1,51 @@
 import type { ReactNode } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { authService } from './authService';
-import {  LOGIN_CONFIG } from './config/loginconfig';
+import { AppLayout } from './components/layout/AppLayout';
+import { ROUTES_CONFIG } from './config/routesConfig';
 import Home from './Home';
 import Login from './Login';
 
 
 function ProtectedRoute({ children }: { children: ReactNode}) {
   if (!authService.isAuthenticated()) {
-    return <Navigate to ={LOGIN_CONFIG.routes.login} replace />;
+    return <Navigate to ={ROUTES_CONFIG.login.path} replace />;
   }
   return children;
 }
 
 function PublicOnlyRoute({ children }: { children: ReactNode }){
   if(authService.isAuthenticated()) {
-    return <Navigate to={LOGIN_CONFIG.routes.home} replace />;
+    return <Navigate to={ROUTES_CONFIG.home.path} replace />;
   }
   return children;
 }
 
 export default function App() {
   const  defaultRoute = authService.isAuthenticated()
-  ? LOGIN_CONFIG.routes.home :
-  LOGIN_CONFIG.routes.login;  
+  ? ROUTES_CONFIG.home.path
+  : ROUTES_CONFIG.login.path
 
   return (
     <BrowserRouter>
     <Routes>
       <Route path="/" element={<Navigate to={defaultRoute} replace />}/>
-      <Route path={LOGIN_CONFIG.routes.login}
+      <Route path={ROUTES_CONFIG.login.path}
       element={ 
         <PublicOnlyRoute>
           <Login />
         </PublicOnlyRoute>
       } />
-      <Route path={LOGIN_CONFIG.routes.home}
-      element={
+      <Route element={
         <ProtectedRoute>
-          <Home />
+          <AppLayout />
 
         </ProtectedRoute>
-      } />
+      } >
+        <Route path = {ROUTES_CONFIG.home.path} element={<Home />} />
+        </Route>
       <Route path='*' element={<Navigate to={"/"} replace />}/>
     </Routes>
     </BrowserRouter>
-  )
+  );
 }
